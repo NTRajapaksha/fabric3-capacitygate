@@ -11,8 +11,8 @@
 
 <br>
 
-[![Watch the Demo](https://img.shields.io/badge/▶_Watch_The_Video_Demo-FF0000?style=for-the-badge&logo=youtube)](#) 
-*(Note: Insert your actual video link in the markdown above!)*
+[![Watch the Demo](https://img.shields.io/badge/▶_Watch_The_Video_Demo-FF0000?style=for-the-badge&logo=youtube)](https://www.linkedin.com/posts/thathsara-rajapaksha-834bb2257_microsoftfabric-dataengineering-pyspark-ugcPost-7490589614475276288-5IIG/?utm_source=share&utm_medium=member_desktop&rcm=ACoAAD9cASgBBNqtcTP6Y08zdngxLk9hIOVGYAM) 
+
 
 </div>
 
@@ -33,6 +33,25 @@ At the core of CapacityGate is a **Python User Data Function (UDF)**. This isn't
 It serves two masters seamlessly:
 1. **The Night Shift (Batch)**: A Data Pipeline orchestrating a massive PySpark job to evaluate millions of historical records across a Bronze ➡️ Silver ➡️ Gold Medallion Architecture.
 2. **The First Responder (Real-Time)**: Data Activator watches live telemetry streaming through an Eventhouse and instantly triggers the exact same UDF the moment a cell tower spikes past 80% capacity.
+
+---
+
+## ⚙️ Decision Engine Logic (The Case Study)
+
+The core business logic automated by this project stems from a real-world telecommunications engineering workflow. Before a cell tower is approved for a hardware capacity upgrade, it must pass a series of physical constraint checks. 
+
+The centralized UDF programmatically evaluates the following rules:
+
+1. **Radio Network Planning (RNP) Check**: Confirms the site's current traffic load is high enough to justify an investment (e.g., > 80% load) and that there is physical spectrum available. 
+   - *Outcome*: If either of these fail, the upgrade is immediately **REJECTED**.
+2. **Transmission Check**: Confirms the backhaul link (the connection from the tower back to the core network) has enough spare bandwidth to support the increased data flow. 
+   - *Outcome*: A failure here doesn't stop the upgrade, but appends a **flagged prerequisite** (e.g., "Backhaul upgrade required") to the final approval.
+3. **Power Check**: Confirms the site's power supply has enough headroom to support the new equipment.
+   - *Outcome*: A failure here halts automated approval and flags the site as **NEEDS_REVIEW** for a human engineer.
+4. **Civil Works Check**: Certain site types (like `rooftop` sites) require a check to ensure there is physical floor space available for new cabinets. 
+   - *Outcome*: If floor space is missing, the site is flagged as **NEEDS_REVIEW**.
+
+This logic is designed to be configurable. Thresholds (like the 80% load requirement) are designed to be adjusted without ever touching the underlying Python code, allowing the rules engine to scale seamlessly across different regions or telecom operators!
 
 ---
 
